@@ -15,7 +15,9 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body { font-family: system-ui, sans-serif; background: #f4f4f0; color: #1a1a1a; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 2rem; }
     .wrapper { display: flex; flex-direction: row; flex-wrap: wrap; gap: 1.25rem; max-width: 960px; width: 100%; align-items: flex-start; }
-    #card-tiburon, #card-juncadiesel, #card-minioil { flex: 1 1 260px; }
+    #card-tiburon, #card-juncadiesel, #card-minioil,
+    #card-abla, #card-finana { flex: 1 1 260px; }
+    .section-title { flex: 1 1 100%; font-size: 20px; font-weight: 700; color: #333; padding: 0.75rem 0 0.25rem; border-bottom: 2px solid #e0e0e0; letter-spacing: 0.01em; }
     .card { background: #fff; border-radius: 16px; padding: 2rem; box-shadow: 0 2px 12px rgba(0,0,0,0.08); }
     .header { display: flex; align-items: center; gap: 14px; margin-bottom: 1.5rem; }
     .logo { width: 48px; height: 48px; border-radius: 50%; background: #fff3e0; display: flex; align-items: center; justify-content: center; font-size: 24px; flex-shrink: 0; }
@@ -45,6 +47,8 @@
 </head>
 <body>
 <div class="wrapper">
+
+  <div class="section-title">Granada</div>
 
   <div id="card-tiburon" class="card">
     <div class="header">
@@ -85,6 +89,34 @@
     <div id="error-minioil" style="display:none"></div>
   </div>
 
+  <div class="section-title">Almería</div>
+
+  <div id="card-abla" class="card">
+    <div class="header">
+      <div class="logo" style="background:#e8f5e9;">⛽</div>
+      <div>
+        <div class="name">CEPSA Abla</div>
+        <div class="address">N-324 km 268,1 · Abla</div>
+      </div>
+    </div>
+    <div id="loading-abla" class="loading"><span class="spin" style="font-size:24px; display:block; margin-bottom:6px;">⟳</span>Consultando MINETUR...</div>
+    <div id="content-abla" style="display:none"></div>
+    <div id="error-abla" style="display:none"></div>
+  </div>
+
+  <div id="card-finana" class="card">
+    <div class="header">
+      <div class="logo" style="background:#f3e5f5;">⛽</div>
+      <div>
+        <div class="name">CEPSA Fiñana</div>
+        <div class="address">A-92A km 333 · Fiñana</div>
+      </div>
+    </div>
+    <div id="loading-finana" class="loading"><span class="spin" style="font-size:24px; display:block; margin-bottom:6px;">⟳</span>Consultando MINETUR...</div>
+    <div id="content-finana" style="display:none"></div>
+    <div id="error-finana" style="display:none"></div>
+  </div>
+
   <div class="btn-row"><button class="btn" onclick="cargar()">⟳ Actualizar precios</button></div>
 
   <div class="footer">Fuente: MINETUR · Geoportal Gasolineras España</div>
@@ -101,6 +133,8 @@ const ESTACIONES = [
   { ideess: "12671", nombre: "TIBURONOIL",  slot: "tiburon" },
   { ideess: "12750", nombre: "JUNCADIESEL", slot: "juncadiesel" },
   { ideess: "11079", nombre: "MINIOIL",     slot: "minioil" },
+  { ideess: "10241", nombre: "CEPSA",       slot: "abla" },
+  { ideess: "5624",  nombre: "CEPSA",       slot: "finana" },
 ];
 
 const CAMPOS = {

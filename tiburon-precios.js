@@ -9,6 +9,8 @@ const ESTACIONES = [
   { ideess: "12671", nombre: "LOW COST TIBURONOIL" },
   { ideess: "12750", nombre: "JUNCADIESEL" },
   { ideess: "11079", nombre: "MINIOIL" },
+  { ideess: "10241", nombre: "CEPSA ABLA" },
+  { ideess: "5624",  nombre: "CEPSA FIÑANA" },
 ];
 
 const COMBUSTIBLES = {

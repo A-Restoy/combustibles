@@ -10,7 +10,7 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const URL_MINETUR =
   "https://sedeaplicaciones.minetur.gob.es/ServiciosRESTCarburantes/PreciosCarburantes/EstacionesTerrestres/";
 
-const IDEESS_OBJETIVO = new Set(["12671", "12750", "11079"]);
+const IDEESS_OBJETIVO = new Set(["12671", "12750", "11079", "10241", "5624"]);
 
 const PORT = 3000;
 const HTML = resolve(__dirname, "tiburon-precios.html");

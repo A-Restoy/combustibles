@@ -1,4 +1,4 @@
-const IDEESS_OBJETIVO = new Set(["12671", "12750", "11079"]);
+const IDEESS_OBJETIVO = new Set(["12671", "12750", "11079", "10241", "5624"]);
 
 const URL_MINETUR =
   "https://sedeaplicaciones.minetur.gob.es/ServiciosRESTCarburantes/PreciosCarburantes/EstacionesTerrestres/";
@@ -14,9 +14,13 @@ export default async function handler(req, res) {
     if (!apiRes.ok) throw new Error(`MINETUR HTTP ${apiRes.status}`);
 
     const data = await apiRes.json();
-    // Caché en el edge de Vercel: sirve la respuesta guardada 10 min,
+    // Caché en el CDN de Vercel: sirve la respuesta guardada 1 h,
     // la renueva en segundo plano hasta 5 min más (stale-while-revalidate)
-    res.setHeader("Cache-Control", "public, s-maxage=3600, stale-while-revalidate=300");
+    // y, si MINETUR falla, sigue sirviendo la última buena hasta 24 h (stale-if-error)
+    res.setHeader(
+      "Cache-Control",
+      "public, s-maxage=3600, stale-while-revalidate=300, stale-if-error=86400"
+    );
     res.status(200).json({
       Fecha: data.Fecha,
       ListaEESSPrecio: (data.ListaEESSPrecio ?? []).filter(e =>
