@@ -3,7 +3,7 @@
 // No requiere dependencias externas (usa fetch nativo de Node 18+)
 
 const URL_MINETUR =
-  "https://sedeaplicaciones.minetur.gob.es/ServiciosRESTCarburantes/PreciosCarburantes/EstacionesTerrestres/";
+  "https://energia.serviciosmin.gob.es/ServiciosRestCarburantes/PreciosCarburantes/EstacionesTerrestres/";
 
 const ESTACIONES = [
   { ideess: "12671", nombre: "LOW COST TIBURONOIL" },

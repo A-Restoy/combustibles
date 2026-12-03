@@ -31,10 +31,12 @@ Three files:
 
 ## Data Source
 
-MINETUR REST API, filtered to municipality code 1036 (Albolote):
+MINETUR REST API (all stations in Spain, ~12 MB; filtered by IDEESS in code):
 ```
-https://sedeaplicaciones.minetur.gob.es/ServiciosRESTCarburantes/PreciosCarburantes/EstacionesTerrestresPorMunicipio/1036
+https://energia.serviciosmin.gob.es/ServiciosRestCarburantes/PreciosCarburantes/EstacionesTerrestres/
 ```
+
+The old host `sedeaplicaciones.minetur.gob.es` returns 503 since May 2026 — do not use it.
 
 Returns all stations in the municipality as JSON. The app filters by station name (`Rótulo` field containing "Tiburón" or "Tiburonoil") and maps raw MINETUR field names (e.g. `PrecioGasolina95E5`) to human-readable labels.
 

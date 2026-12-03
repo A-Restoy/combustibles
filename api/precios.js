@@ -1,7 +1,7 @@
 const IDEESS_OBJETIVO = new Set(["12671", "12750", "11079", "10241", "5624"]);
 
 const URL_MINETUR =
-  "https://sedeaplicaciones.minetur.gob.es/ServiciosRESTCarburantes/PreciosCarburantes/EstacionesTerrestres/";
+  "https://energia.serviciosmin.gob.es/ServiciosRestCarburantes/PreciosCarburantes/EstacionesTerrestres/";
 
 export default async function handler(req, res) {
   res.setHeader("Access-Control-Allow-Origin", "*");
