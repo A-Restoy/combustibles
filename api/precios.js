@@ -28,6 +28,9 @@ export default async function handler(req, res) {
       ),
     });
   } catch (err) {
-    res.status(502).json({ error: err.message });
+    res.status(502).json({
+      error: err.message,
+      causa: err.cause ? `${err.cause.code ?? ""} ${err.cause.message ?? err.cause}`.trim() : undefined,
+    });
   }
 }

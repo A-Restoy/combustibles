@@ -1,3 +1,5 @@
 {
+  "regions": ["cdg1"],
+  "functions": { "api/precios.js": { "maxDuration": 60 } },
   "rewrites": [{ "source": "/", "destination": "/tiburon-precios.html" }]
 }
